@@ -8,6 +8,7 @@ class Song:
     artists = []        # unique artists
     genre_count = {}    # songs per genre, e.g. {"Rap": 5, "Rock": 1}
     artists_count = {}  # songs per artist, e.g. {"Beyonce": 17}
+    artist_count = {}   # compatibility alias used by the lab tests
 
     def __init__(self, name, artist, genre):
         # Instance attributes belong to this song only
@@ -48,6 +49,7 @@ class Song:
     def add_to_artists_count(cls, artist):
         """Add 1 to the artist's total, starting from 0 if they are new."""
         cls.artists_count[artist] = cls.artists_count.get(artist, 0) + 1
+        cls.artist_count[artist] = cls.artist_count.get(artist, 0) + 1
 
 
 # Demo: runs only when this file is executed directly, not when imported
